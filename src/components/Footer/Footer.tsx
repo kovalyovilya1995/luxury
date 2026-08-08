@@ -46,18 +46,11 @@ export const Footer: FC<PropsType> = ({ isMobile }) => {
           {!isMobile && (
             <div className="footer__contacts-social">
               <a
-                href="https://www.instagram.com/luxuryliving.ru?igsh=MTJpODVvYmNxcHZsZA=="
+                href="tg://resolve?domain=@luxuryliving_club"
                 rel="noreferrer"
                 target="_blank"
               >
-                <img alt="instagram" src="/instagram.svg" />
-              </a>
-              <a
-                href="https://wa.me/79892351933"
-                rel="noreferrer"
-                target="_blank"
-              >
-                <img alt="whatsap" src="/whatsap.svg" />
+                <img alt="whatsap" src="/telegram.svg" />
               </a>
             </div>
           )}

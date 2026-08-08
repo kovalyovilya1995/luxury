@@ -74,14 +74,6 @@ export const Contacts: FC = () => {
                     <span className="contacts-page-info__social">
                       (
                       <a
-                        href="https://wa.me/79892351933"
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        WhatsApp
-                      </a>
-                      &nbsp;и&nbsp;
-                      <a
                         href="tg://resolve?domain=79892351933"
                         rel="noreferrer"
                         target="_blank"
