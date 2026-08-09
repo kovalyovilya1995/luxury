@@ -99,18 +99,11 @@ export const Menu: FC<PropsType> = ({
           <LangMenu isWhite />
           <div className="menu__side-social">
             <a
-              href="https://www.instagram.com/luxuryliving.ru?igsh=MTJpODVvYmNxcHZsZA=="
+              href="tg://resolve?domain=@luxuryliving_club"
               rel="noreferrer"
               target="_blank"
             >
-              <Icon name="instagram" size={1.5} />
-            </a>
-            <a
-              href="https://wa.me/79892351933"
-              rel="noreferrer"
-              target="_blank"
-            >
-              <Icon name="whatsap" size={1.5} />
+              <Icon name="telegram" size={1.5} />
             </a>
           </div>
         </div>

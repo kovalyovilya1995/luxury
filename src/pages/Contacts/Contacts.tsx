@@ -75,6 +75,7 @@ export const Contacts: FC = () => {
                       (
                       <a
                         href="tg://resolve?domain=79892351933"
+                        // href="tg://resolve?domain=@luxuryliving_club"
                         rel="noreferrer"
                         target="_blank"
                       >

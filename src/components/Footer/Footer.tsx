@@ -50,7 +50,7 @@ export const Footer: FC<PropsType> = ({ isMobile }) => {
                 rel="noreferrer"
                 target="_blank"
               >
-                <img alt="whatsap" src="/telegram.svg" />
+                <img alt="telegram" src="/telegram.svg" />
               </a>
             </div>
           )}
