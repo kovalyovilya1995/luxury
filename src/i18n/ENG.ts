@@ -88,5 +88,9 @@ export const ENG = {
     'decor-text5':
       'It is realized in gentle dusty pink and peach tones. The universal style suits any age, and the light emphasizes the expressive details of the interior and the depth of the chosen shades. During the day and in the evening, artificial light intertwines with the rays of natural light, which creates a comfortable environment at any time of the day.',
     'other-news': 'Other news',
+    'cookie-consent-text':
+      "This website uses cookies and web analytics services to analyze user activity and improve the site's performance.\nDetailed information on the processing of personal data is available in the <1>Privacy Policy</1>. By continuing to use the site, you confirm that you have read the Policy",
+    'cookie-accept': 'Accept',
+    'cookie-decline': 'Decline',
   },
 };

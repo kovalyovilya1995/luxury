@@ -5,6 +5,7 @@ import { ToastContainer } from 'react-toastify';
 import {
   createBrowserRouter,
   Navigate,
+  Outlet,
   RouterProvider,
 } from 'react-router-dom';
 import { LocalizationProvider } from '@mui/x-date-pickers';
@@ -23,6 +24,7 @@ import { ProjectCard } from './pages/ProjectCard';
 import { PageNews } from './pages/News';
 import { NewsCard } from './pages/NewsCard';
 import { Main } from './admin/Main';
+import { CookieBanner } from './components/CookieBanner';
 import { RootState } from './store';
 import { setFilters } from './store/reducer';
 
@@ -30,54 +32,66 @@ import 'react-toastify/dist/ReactToastify.css';
 
 const locale = 'ru';
 
+const SiteLayout = () => (
+  <>
+    <Outlet />
+    <CookieBanner />
+  </>
+);
+
 const router = createBrowserRouter([
   {
-    path: '/',
-    element: <Home />,
-  },
-  {
-    path: '/catalog',
-    element: <Catalog />,
-  },
-  {
-    path: '/catalog/:tab',
-    element: <Catalog />,
-  },
-  {
-    path: '/catalog/:tab/:productId',
-    element: <CatalogCard />,
-  },
-  {
-    path: '/contacts',
-    element: <Contacts />,
-  },
-  {
-    path: '/brands',
-    element: <Brands />,
-  },
-  {
-    path: '/brands/:brandId',
-    element: <BrandCard />,
-  },
-  {
-    path: '/projects',
-    element: <Projects />,
-  },
-  {
-    path: '/projects/decor',
-    element: <ProjectDecor />,
-  },
-  {
-    path: '/projects/:projectId',
-    element: <ProjectCard />,
-  },
-  {
-    path: '/news',
-    element: <PageNews />,
-  },
-  {
-    path: '/news/:newsId',
-    element: <NewsCard />,
+    element: <SiteLayout />,
+    children: [
+      {
+        path: '/',
+        element: <Home />,
+      },
+      {
+        path: '/catalog',
+        element: <Catalog />,
+      },
+      {
+        path: '/catalog/:tab',
+        element: <Catalog />,
+      },
+      {
+        path: '/catalog/:tab/:productId',
+        element: <CatalogCard />,
+      },
+      {
+        path: '/contacts',
+        element: <Contacts />,
+      },
+      {
+        path: '/brands',
+        element: <Brands />,
+      },
+      {
+        path: '/brands/:brandId',
+        element: <BrandCard />,
+      },
+      {
+        path: '/projects',
+        element: <Projects />,
+      },
+      {
+        path: '/projects/decor',
+        element: <ProjectDecor />,
+      },
+      {
+        path: '/projects/:projectId',
+        element: <ProjectCard />,
+      },
+      {
+        path: '/news',
+        element: <PageNews />,
+      },
+      {
+        path: '/news/:newsId',
+        element: <NewsCard />,
+      },
+    ],
   },
   {
     path: '/admin',
