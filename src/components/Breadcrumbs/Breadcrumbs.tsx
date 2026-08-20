@@ -34,6 +34,8 @@ export const Breadcrumbs: FC<PropsType> = ({
     present: t('present'),
     serving: t('serving'),
     accessories: t('accessories'),
+    'serving-present': t('serving-present'),
+    'accessories-present': t('accessories-present'),
     textile: t('textile'),
     carpets: t('carpets'),
     wallpaper: t('wallpaper'),

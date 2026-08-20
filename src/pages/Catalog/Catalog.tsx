@@ -48,6 +48,7 @@ export const Catalog: FC = () => {
 
   const activeTab = useMemo<TabType | undefined>(() => {
     if (!tabs.length) return;
+    if (!tab) return tabs[0];
 
     const newTab = tabs.find(({ path }) => path === tab);
 
@@ -223,7 +224,7 @@ export const Catalog: FC = () => {
   const title = useMemo(() => {
     if (!activeTab || activeTab.path === 'all') return t('catalog');
     return activeTab?.label
-      ? localStorage.getItem('lang') === 'ENG'
+      ? localStorage.getItem('lang') === 'ENG' && tabMap[activeTab.label]
         ? tabMap[activeTab.label].charAt(0).toUpperCase() +
           tabMap[activeTab.label].slice(1)
         : activeTab.label

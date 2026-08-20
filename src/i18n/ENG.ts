@@ -52,6 +52,8 @@ export const ENG = {
     'you-may-like': 'You may like',
     country: 'Country',
     present: 'Present',
+    'serving-present': 'Serving, Present',
+    'accessories-present': 'Accessories, Present',
     textile: 'Textile',
     carpets: 'Carpets',
     wallpaper: 'Wallpaper',

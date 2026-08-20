@@ -35,7 +35,7 @@ export const Tab: FC<PropsType> = ({
   >
     {isToLower
       ? item.label.toLowerCase()
-      : isCategory && localStorage.getItem('lang') === 'ENG'
+      : isCategory && localStorage.getItem('lang') === 'ENG' && tabMap[item.label]
       ? tabMap[item.label].charAt(0).toUpperCase() + tabMap[item.label].slice(1)
       : item.label}
     {hasClose && (

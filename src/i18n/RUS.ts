@@ -52,6 +52,8 @@ export const RUS = {
     'you-may-like': 'Вам может понравиться',
     country: 'Страна',
     present: 'Подарки',
+    'serving-present': 'Сервировка, подарки',
+    'accessories-present': 'Аксессуары, подарки',
     textile: 'Текстиль',
     carpets: 'Ковры',
     wallpaper: 'Обои',
