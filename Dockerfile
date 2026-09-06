@@ -17,11 +17,11 @@ RUN npm run build
 FROM nginx:1.27-alpine
 
 # Hosting platforms (Render, Cloud Run, Heroku) inject their own PORT
-ENV PORT=80
+ENV PORT=3000
 
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/build /usr/share/nginx/html
 
-EXPOSE 80
+EXPOSE 3000
 
 CMD ["nginx", "-g", "daemon off;"]
