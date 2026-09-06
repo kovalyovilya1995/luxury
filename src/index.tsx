@@ -8,7 +8,7 @@ import { App } from './App';
 
 import './styles/index.scss';
 
-export const baseURL = 'https://luxury-sfo5.onrender.com';
+export const baseURL = 'https://grzq-u5zf-bvmd.gw-1a.dockhost.net';
 // export const baseURL = 'http://localhost:8080';
 
 axios.defaults.baseURL = baseURL;
