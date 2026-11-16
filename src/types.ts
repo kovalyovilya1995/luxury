@@ -13,6 +13,7 @@ export type Product = {
   country: string;
   imageId: number | null;
   title: string;
+  price?: number | null;
   materials: string | null;
   volume?: string;
   imageIds: number[] | null;

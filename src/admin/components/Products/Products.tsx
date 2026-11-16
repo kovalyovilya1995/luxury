@@ -79,6 +79,7 @@ export const Products = () => {
     const product = products?.content?.find(({ id }: any) => id === value.id);
     if (product) {
       product.title = value.title;
+      product.price = value.price;
       product.imageIds = value.imageIds;
       product.imageId = value.imageId;
       product.categories = value.categories;

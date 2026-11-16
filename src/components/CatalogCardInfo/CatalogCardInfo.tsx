@@ -9,6 +9,7 @@ import { ModalFeedback } from '../modals/ModalFeedback';
 import { ModalFeedbackSuccess } from '../modals/ModalFeedbackSuccess';
 import { Product } from '../../types';
 import { Response } from '../../store/types';
+import { formatPrice } from '../../utils/formatPrice';
 
 import './styles.scss';
 
@@ -86,7 +87,7 @@ export const CatalogCardInfo: FC<PropsType> = ({
           {product.materials}
         </div>
         <div className="catalog-card-info__header-price">
-          {t('price-on-request')}
+          {formatPrice(product.price) ?? t('price-on-request')}
         </div>
       </div>
 

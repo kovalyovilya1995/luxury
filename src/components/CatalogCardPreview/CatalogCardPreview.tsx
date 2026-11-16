@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import './styles.scss';
 import { isOldSafari } from '../../utils/isOldSafari';
+import { formatPrice } from '../../utils/formatPrice';
 import { Brand } from '../../store/types';
 import { baseURL } from '../..';
 
@@ -14,6 +15,7 @@ type PropsType = {
   materials: string | null;
   imageId: number | null;
   title: string;
+  price?: number | null;
   onGoToCard: (id: number) => void;
   className?: string;
 };
@@ -22,6 +24,7 @@ export const CatalogCardPreview: FC<PropsType> = ({
   className,
   id,
   title,
+  price,
   brand,
   materials,
   imageId,
@@ -67,7 +70,7 @@ export const CatalogCardPreview: FC<PropsType> = ({
         <div className="catalog-card-preview__content-info">
           <div className="catalog-card-preview__material">{materials}</div>
           <div className="catalog-card-preview__price">
-            {t('price-on-request')}
+            {formatPrice(price) ?? t('price-on-request')}
           </div>
         </div>
       </div>

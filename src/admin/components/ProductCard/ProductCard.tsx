@@ -45,6 +45,10 @@ export const ProductCard: FC<any> = ({ value, isOpen, onClose, onSave }) => {
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
   const isMobile = useMedia('(max-width: 768px)');
   const [title, setTitle] = useState('');
+  const [price, setPrice] = useState('');
+  const isPriceValid =
+    price === '' ||
+    (/^\d+$/.test(price) && Number.isSafeInteger(Number(price)));
   const [image, setImage] = useState();
   const [images, setImages] = useState<any[]>([]);
   const [imageIds, setImageIds] = useState<any[]>([]);
@@ -67,6 +71,7 @@ export const ProductCard: FC<any> = ({ value, isOpen, onClose, onSave }) => {
     if (value && isOpen) {
       getCategories();
       setTitle(value.title);
+      setPrice(value.price ? String(value.price) : '');
       setImageIds(value.imageIds || []);
       setIsLike(value.liked ?? false);
       setNumber(value.number ?? 0);
@@ -117,7 +122,10 @@ export const ProductCard: FC<any> = ({ value, isOpen, onClose, onSave }) => {
 
   const handleSave = async (event: MouseEvent<HTMLButtonElement>) => {
     const isValid =
-      title.trim() && (image || value?.imageId) && !!selectedCategories.length;
+      title.trim() &&
+      (image || value?.imageId) &&
+      !!selectedCategories.length &&
+      isPriceValid;
 
     if (!isValid) {
       setAnchorEl(event.currentTarget);
@@ -157,6 +165,7 @@ export const ProductCard: FC<any> = ({ value, isOpen, onClose, onSave }) => {
       const data = {
         ...value,
         title: title.trim(),
+        price: price === '' ? 0 : Number(price),
         imageId,
         number: number || null,
         imageIds: valueImageIds,
@@ -187,6 +196,7 @@ export const ProductCard: FC<any> = ({ value, isOpen, onClose, onSave }) => {
 
   const clearForm = () => {
     setTitle('');
+    setPrice('');
     setImage(undefined);
     setImages([]);
     setImageIds([]);
@@ -269,8 +279,11 @@ export const ProductCard: FC<any> = ({ value, isOpen, onClose, onSave }) => {
       <Box
         component="form"
         sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 2,
+          py: 3,
           '& > :not(style)': {
-            my: 3,
             mx: isMobile ? 0 : 2,
             width: isMobile ? '100vw' : '50vw',
           },
@@ -283,6 +296,19 @@ export const ProductCard: FC<any> = ({ value, isOpen, onClose, onSave }) => {
           variant="outlined"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+        />
+        <TextField
+          label="Цена, ₽"
+          variant="outlined"
+          value={price}
+          inputProps={{ inputMode: 'numeric', pattern: '[0-9]*' }}
+          error={!isPriceValid}
+          onChange={(e) => {
+            const nextPrice = e.target.value;
+            if (/^\d*$/.test(nextPrice)) {
+              setPrice(nextPrice);
+            }
+          }}
         />
       </Box>
       <Box
