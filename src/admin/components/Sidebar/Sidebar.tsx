@@ -13,6 +13,7 @@ import QuizIcon from '@mui/icons-material/Quiz';
 import CategoryIcon from '@mui/icons-material/Category';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import FilterVintageIcon from '@mui/icons-material/FilterVintage';
+import UploadFileIcon from '@mui/icons-material/UploadFile';
 import Toolbar from '@mui/material/Toolbar';
 import { useNavigate } from 'react-router-dom';
 
@@ -54,6 +55,7 @@ export const Sidebar: FC<any> = ({
                 {index === 3 && <CategoryIcon />}
                 {index === 4 && <ChatBubbleOutlineIcon />}
                 {index === 5 && <FilterVintageIcon />}
+                {name === 'catalog-import' && <UploadFileIcon />}
               </ListItemIcon>
               <ListItemText primary={text} />
             </ListItemButton>

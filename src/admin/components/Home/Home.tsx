@@ -10,6 +10,7 @@ import { FAQ } from '../FAQ';
 import { Products } from '../Products';
 import { Feedback } from '../Feedback';
 import { Projects } from '../Projects';
+import { CatalogImport } from '../CatalogImport/CatalogImport';
 import { SIDEBAR_ITEMS } from '../../constants';
 
 export const Home = () => {
@@ -27,31 +28,28 @@ export const Home = () => {
     [SIDEBAR_ITEMS[3].name]: Products,
     [SIDEBAR_ITEMS[4].name]: Feedback,
     [SIDEBAR_ITEMS[5].name]: Projects,
+    [SIDEBAR_ITEMS[6].name]: CatalogImport,
   };
 
   const SomeComponent = componentNames[itemOpen];
 
-  const titles = {
-    [SIDEBAR_ITEMS[0].name]: SIDEBAR_ITEMS[0].text,
-    [SIDEBAR_ITEMS[1].name]: SIDEBAR_ITEMS[1].text,
-    [SIDEBAR_ITEMS[2].name]: SIDEBAR_ITEMS[2].text,
-    [SIDEBAR_ITEMS[3].name]: SIDEBAR_ITEMS[3].text,
-    [SIDEBAR_ITEMS[4].name]: SIDEBAR_ITEMS[4].text,
-    [SIDEBAR_ITEMS[5].name]: SIDEBAR_ITEMS[5].text,
-  };
+  const title = SIDEBAR_ITEMS.find(({ name }) => name === itemOpen)?.text;
 
   return (
     <Box sx={{ display: 'flex' }}>
       <CssBaseline />
       <Header
         handleDrawerToggle={handleDrawerToggle}
-        title={titles[itemOpen]}
+        title={title}
       />
       <Sidebar
         selectedItem={itemOpen}
         mobileOpen={mobileOpen}
         handleDrawerToggle={handleDrawerToggle}
-        onChangeItemSidebar={setItemOpen}
+        onChangeItemSidebar={(name: string) => {
+          setItemOpen(name);
+          setMobileOpen(false);
+        }}
       />
       <SomeComponent />
     </Box>

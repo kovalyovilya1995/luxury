@@ -6,4 +6,5 @@ export const SIDEBAR_ITEMS = [
   { name: 'products', text: 'Товары' },
   { name: 'feedback', text: 'Обратная связь' },
   { name: 'projects', text: 'Проекты' },
+  { name: 'catalog-import', text: 'Загрузка каталога' },
 ];
